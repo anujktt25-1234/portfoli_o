@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anuj Kumar — Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--bg:#0a0a0f;
+--card:#13131b;
+--accent:#8b80ff;
+--accent2:#5ee8b0;
+--text:#f0eeff;
+--text2:#9b93c9;
+--border:rgba(255,255,255,0.08);
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+position:fixed;
+width:100%;
+top:0;
+display:flex;
+justify-content:center;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(15px);
+padding:12px;
+z-index:100;
+}
+nav a{
+color:var(--text2);
+margin:0 12px;
+text-decoration:none;
+font-size:14px;
+}
+nav a:hover{color:var(--accent);}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.hero h1{
+font-family:'Syne';
+font-size:60px;
+}
+.hero span{
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--text2);}
+
+/* ORBS */
+.orb{
+position:fixed;
+width:500px;
+height:500px;
+border-radius:50%;
+filter:blur(100px);
+opacity:0.1;
+z-index:0;
+}
+.orb1{background:var(--accent);top:-200px;right:-200px;}
+.orb2{background:var(--accent2);bottom:-200px;left:-200px;}
+
+/* SECTION */
+section{
+max-width:900px;
+margin:auto;
+padding:80px 20px;
+position:relative;
+z-index:1;
+}
+
+h2{
+font-family:'Syne';
+margin-bottom:20px;
+}
+
+/* CARD */
+.card{
+background:var(--card);
+padding:20px;
+border-radius:15px;
+border:1px solid var(--border);
+margin:10px 0;
+transition:0.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--accent);
+}
+
+/* SKILLS */
+.skill-tag{
+display:inline-block;
+margin:5px;
+padding:6px 14px;
+border-radius:10px;
+background:#1a1a25;
+}
+
+/* BUTTON */
+button{
+padding:12px 30px;
+border:none;
+background:var(--accent);
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* ANIMATION */
+.fade{
+opacity:0;
+transform:translateY(30px);
+transition:0.6s;
+}
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<nav>
+<a href="#hero">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero fade" id="hero">
+<h1>Hi, I'm <span>Anuj Kumar</span></h1>
+<h3 id="typed"></h3>
+<p>Turning ideas into real-world applications 🚀</p>
+</section>
+
+<section id="about" class="fade">
+<h2>About Me</h2>
+<div class="card">
+Anuj Kumar is a passionate developer pursuing B.Tech in Textile Technology from NIT Jalandhar. Skilled in Python and C, currently learning web development and building practical projects.
+</div>
+</section>
+
+<section id="education" class="fade">
+<h2>Education</h2>
+
+<div class="card">Class 10 — 85% (BSEB)</div>
+<div class="card">Class 12 — 84.2% (BSEB)</div>
+<div class="card">B.Tech — NIT Jalandhar</div>
+
+</section>
+
+<section id="skills" class="fade">
+<h2>Skills</h2>
+<div class="card">
+<span class="skill-tag">Python</span>
+<span class="skill-tag">C</span>
+<span class="skill-tag">HTML</span>
+<span class="skill-tag">CSS</span>
+<span class="skill-tag">JavaScript</span>
+</div>
+</section>
+
+<section id="projects" class="fade">
+<h2>Projects</h2>
+<div class="card">
+<h3>Smart Calculator</h3>
+<p>Real-time calculator using JavaScript.</p>
+</div>
+</section>
+
+<section id="contact" class="fade">
+<h2>Contact</h2>
+<div class="card">
+<p>Email: anujkumarbih2006@gmail.com</p>
+<p>GitHub: github.com/anujktt25-1234</p>
+</div>
+<button>Download Resume</button>
+</section>
+
+<script>
+// typing
+const words=["Developer","Problem Solver","Learner"];
+let i=0,j=0,text="",del=false;
+
+function type(){
+if(i<words.length){
+if(!del){
+text=words[i].substring(0,j++);
+if(j>words[i].length) del=true;
+}else{
+text=words[i].substring(0,j--);
+if(j<0){del=false;i++;}
+}
+document.getElementById("typed").innerText=text;
+setTimeout(type,del?50:100);
+}}
+type();
+
+// scroll animation
+const f=document.querySelectorAll(".fade");
+window.addEventListener("scroll",()=>{
+f.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
